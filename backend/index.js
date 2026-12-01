@@ -29,11 +29,12 @@ app.use(express.json());
 
 const HADOOP_RECOMMENDATIONS_FILE = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "data",
-  "hadoop_recommendations.csv"
+  "..",
+  "output",
+  "live_top5_recommendations.csv"
 );
 
-function getHadoopRecommendations(userId, products, limit = 4) {
+function getHadoopRecommendations(userId, products, limit = 5) {
   if (!fs.existsSync(HADOOP_RECOMMENDATIONS_FILE)) {
     return [];
   }
@@ -43,26 +44,32 @@ function getHadoopRecommendations(userId, products, limit = 4) {
     .trim()
     .split(/\r?\n/);
 
+  const targetUserId = `shopsmart_${userId}`;
+
   return lines
     .slice(1)
     .map((line) => line.split(","))
     .filter(
       (parts) =>
         parts.length >= 4 &&
-        Number(parts[0]) === Number(userId)
+        parts[0] === targetUserId
     )
     .sort((a, b) => Number(a[1]) - Number(b[1]))
     .slice(0, limit)
     .map((parts) => {
       const productId = Number(parts[2]);
       const score = Number(parts[3]);
+
       const product = products.find(
         (item) => Number(item.id) === productId
       );
 
       return product
         ? { ...product, recommendationScore: score }
-        : { id: productId, recommendationScore: score };
+        : {
+            id: productId,
+            recommendationScore: score
+          };
     });
 }
 // =====================================
@@ -301,13 +308,13 @@ app.get("/api/recommendations/:userId", (req, res) => {
   const recommendations = getHadoopRecommendations(
     userId,
     products,
-    4
+    5
   );
 
   res.json({
     userId,
     algorithm: "Hadoop MapReduce + Collaborative Filtering",
-    source: "hadoop_recommendations.csv",
+    source: "live_top5_recommendations.csv",
     recommendations
   });
 });
