@@ -1292,3 +1292,105 @@ footer p {
     visibility: visible;
   }
 }
+
+
+/* Hadoop recommendation product placeholder */
+.recommendation-placeholder {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3e8ff, #e0e7ff);
+  color: #5b21b6;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Customer Behaviour Analytics */
+
+.customer-behaviour {
+  margin: 40px 0;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.behaviour-total {
+  margin: 24px 0;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.behaviour-total h3 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.behaviour-total p {
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.behaviour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.behaviour-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.behaviour-info h4 {
+  margin: 0 0 5px;
+}
+
+.behaviour-info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.behaviour-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.behaviour-numbers span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.behaviour-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.behaviour-fill {
+  height: 100%;
+  background: #6366f1;
+  border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+  .customer-behaviour {
+    padding: 18px;
+  }
+
+  .behaviour-info {
+    align-items: flex-start;
+  }
+}

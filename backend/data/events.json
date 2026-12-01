@@ -64,5 +64,47 @@
     "productId": 2,
     "event": "add_to_cart",
     "timestamp": "2026-10-29T11:31:40.525Z"
+  },
+  {
+    "userId": 101,
+    "productId": 1,
+    "event": "add_to_cart",
+    "timestamp": "2026-11-16T04:47:28.868Z"
+  },
+  {
+    "userId": 1,
+    "productId": 186360,
+    "event": "view",
+    "timestamp": "2026-12-01T07:57:37.864Z"
+  },
+  {
+    "userId": 1,
+    "productId": 1,
+    "event": "view",
+    "timestamp": "2026-12-01T07:59:15.407Z"
+  },
+  {
+    "userId": 1,
+    "productId": 1,
+    "event": "add_to_cart",
+    "timestamp": "2026-12-01T07:59:17.541Z"
+  },
+  {
+    "userId": 1,
+    "productId": 186360,
+    "event": "add_to_cart",
+    "timestamp": "2026-12-01T08:05:49.432Z"
+  },
+  {
+    "userId": 1,
+    "productId": 186360,
+    "event": "add_to_cart",
+    "timestamp": "2026-12-01T08:05:51.433Z"
+  },
+  {
+    "userId": 1,
+    "productId": 186360,
+    "event": "add_to_cart",
+    "timestamp": "2026-12-01T08:05:59.992Z"
   }
 ]

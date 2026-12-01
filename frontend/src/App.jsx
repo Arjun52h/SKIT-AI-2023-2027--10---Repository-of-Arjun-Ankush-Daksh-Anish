@@ -75,6 +75,9 @@ function ProductCard({ product, onAdd, onView }) {
   );
 }
 
+
+
+
 function RecommendationCard({ product, onAdd, onView }) {
   return (
     <article
@@ -82,62 +85,46 @@ function RecommendationCard({ product, onAdd, onView }) {
       onClick={() => onView?.(product)}
     >
       <div className="recommendation-image-wrap">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="product-image"
-        />
+        <div className="product-image recommendation-placeholder">
+          Product #{product.id}
+        </div>
 
         <span className="recommendation-badge">
-          Recommended
+          Hadoop Recommended
         </span>
-
-        <button
-          className="heart-button"
-          aria-label={`Add ${product.name} to wishlist`}
-          onClick={(e) => {
-            e.stopPropagation();
-            alert("Wishlist feature ready to connect!");
-          }}
-        >
-          ♡
-        </button>
       </div>
 
       <div className="product-content">
-        <p className="product-category">{product.category}</p>
+        <p className="product-category">
+          Collaborative Filtering
+        </p>
 
-        <h3>{product.name}</h3>
+        <h3>Product #{product.id}</h3>
 
         <div className="recommendation-rating">
-          <span className="stars">
-            {"★".repeat(Math.floor(product.rating || 0))}
-          </span>
-
-          <span>{product.rating}</span>
-
-          <span>({product.reviews} reviews)</span>
+          Recommendation Score: {product.recommendationScore}
         </div>
 
         <div className="product-bottom">
-          <div className="price">
-            {formatPrice(product.price)}
-          </div>
+          <span className="price">Ranked recommendation</span>
 
           <button
             className="add-button"
             onClick={(e) => {
               e.stopPropagation();
-              onAdd(product);
+              onAdd?.(product);
             }}
           >
-            Add
+            Track Add to Cart
           </button>
         </div>
       </div>
     </article>
   );
 }
+
+
+
 
 function ProductDetailsModal({ product, onClose, onAdd }) {
   if (!product) return null;
@@ -253,6 +240,111 @@ function LoginModal({ onClose }) {
   );
 }
 
+
+function DatasetOverview() {
+  const stats = [
+    { label: "Total Interactions", value: "2,755,638" },
+    { label: "Unique Customers", value: "1,401,580" },
+    { label: "Unique Products", value: "235,061" },
+    { label: "Product Views", value: "2,664,215" },
+    { label: "Add to Cart", value: "68,966" },
+    { label: "Transactions", value: "22,457" },
+  ];
+
+  return (
+    <section className="dataset-overview">
+      <div className="section-heading">
+        <p>DATA ANALYTICS</p>
+        <h2>RetailRocket Dataset Overview</h2>
+        <span>
+          Customer interactions collected from May 2015 to September 2015
+        </span>
+      </div>
+
+      <div className="dataset-stats-grid">
+        {stats.map((stat) => (
+          <div className="dataset-stat-card" key={stat.label}>
+            <p>{stat.label}</p>
+            <h3>{stat.value}</h3>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+function CustomerBehaviour() {
+  const total = 2755638;
+
+  const events = [
+    {
+      name: "Product Views",
+      count: 2664215,
+      percentage: "96.68%",
+      width: "96.68%",
+      description: "Customers viewed products",
+    },
+    {
+      name: "Add to Cart",
+      count: 68966,
+      percentage: "2.50%",
+      width: "2.50%",
+      description: "Customers showed purchase interest",
+    },
+    {
+      name: "Transactions",
+      count: 22457,
+      percentage: "0.81%",
+      width: "0.81%",
+      description: "Completed purchases",
+    },
+  ];
+
+  return (
+    <section className="customer-behaviour">
+      <div className="section-heading">
+        <p>CUSTOMER ANALYTICS</p>
+        <h2>Customer Behaviour Analysis</h2>
+        <span>
+          Distribution of customer interactions in the RetailRocket dataset
+        </span>
+      </div>
+
+      <div className="behaviour-total">
+        <h3>{total.toLocaleString("en-IN")}</h3>
+        <p>Total recorded interactions</p>
+      </div>
+
+      <div className="behaviour-list">
+        {events.map((event) => (
+          <div className="behaviour-item" key={event.name}>
+            <div className="behaviour-info">
+              <div>
+                <h4>{event.name}</h4>
+                <p>{event.description}</p>
+              </div>
+
+              <div className="behaviour-numbers">
+                <strong>{event.count.toLocaleString("en-IN")}</strong>
+                <span>{event.percentage}</span>
+              </div>
+            </div>
+
+            <div className="behaviour-track">
+              <div
+                className="behaviour-fill"
+                style={{ width: event.width }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
 export default function App() {
   const [recommendations, setRecommendations] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
@@ -269,7 +361,7 @@ export default function App() {
     async function loadData() {
       try {
         const [recommendationResponse, productsResponse] = await Promise.all([
-          fetch(`${API}/recommendations/101`),
+          fetch(`${API}/recommendations/1`),
           fetch(`${API}/products`),
         ]);
 
@@ -335,7 +427,7 @@ const handleCategory = (category) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId: 101,
+          userId: 1,
           event,
           productId: product.id,
           timestamp: new Date().toISOString(),
@@ -357,7 +449,7 @@ const handleCategory = (category) => {
 
   const refreshRecommendations = async () => {
     try {
-      const response = await fetch(`${API}/recommendations/101`);
+      const response = await fetch(`${API}/recommendations/1`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch recommendations");
@@ -546,6 +638,7 @@ const handleCategory = (category) => {
             </section>
           </div>
         </section>
+        
 
         <section className="recommendation-section" id="products">
           <div className="section-heading">
@@ -625,6 +718,9 @@ const handleCategory = (category) => {
             </div>
           )}
         </section>
+        <DatasetOverview /> 
+        <CustomerBehaviour />
+        {/* this is add to show the analytics of dataset */}
       </main>
 
       <footer>
