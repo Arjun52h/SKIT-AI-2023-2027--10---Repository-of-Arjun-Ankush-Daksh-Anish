@@ -51,3 +51,40 @@ HitRate@5:   0.002756
 Coverage@5:  1.000000  python3 src/mapreduce/evaluate_baseline.py
 
 Your collaborative model evaluated 17,004 users, but popularity evaluated only 14,513 users
+
+
+
+
+12 dec k baad
+ MULTI-USER RECOMMENDATION TEST
+=============================================
+
+User: 1
+Interactions: 1
+Status: SUCCESS
+Recommendations: 5
+Validation: PASSED
+
+User: 1000306
+Interactions: 169
+Status: SUCCESS
+Recommendations: 5
+Validation: PASSED
+
+User: shopsmart_1
+Interactions: 1
+Status: SUCCESS
+Recommendations: 5
+Validation: PASSED
+
+User: unknown_test_user
+Interactions: 0
+Status: NO INTERACTION HISTORY
+Recommendations: 0
+Validation: NOT APPLICABLE (no recommendations)
+
+=============================================
+Multi-user testing completed!
+Users tested: 4
+Total recommendations: 15
+Output: output/multi_user_test_recommendations.csv

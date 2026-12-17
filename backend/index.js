@@ -60,16 +60,13 @@ function getHadoopRecommendations(userId, products, limit = 5) {
       const productId = Number(parts[2]);
       const score = Number(parts[3]);
 
-      const product = products.find(
-        (item) => Number(item.id) === productId
-      );
+      const metadata = productCatalogById.get(productId);
 
-      return product
-        ? { ...product, recommendationScore: score }
-        : {
-            id: productId,
-            recommendationScore: score
-          };
+      return {
+        id: productId,
+        ...(metadata || {}),
+        recommendationScore: score
+      };
     });
 }
 // =====================================
@@ -79,7 +76,7 @@ function getHadoopRecommendations(userId, products, limit = 5) {
 const PRODUCT_CATALOG_FILE = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   "data",
-  "product_catalog.json"
+  "product_catalog_final.json"
 );
 
 const productCatalog = JSON.parse(
